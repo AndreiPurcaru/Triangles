@@ -17,6 +17,4 @@ public class Main {
         parsedTriangle.sideA(), parsedTriangle.sideB(), parsedTriangle.sideC());
     LOG.info("{}", triangleType.toCamelCase());
   }
-
-
 }

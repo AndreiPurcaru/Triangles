@@ -2,7 +2,8 @@
 
 - Simple Java 25 application, minimal libraries since the task at hand was small enough. List of libraries:
   
-  -SL4J. Tried the Java Logger initially, but it's not up to par with the more widely used libraries
+  - SL4J. Tried the Java Logger initially, but it's not up to par with the more widely used libraries.
+  - AssertJ. Cleaner and easier to read assertions.
 
 - All classes are in the same package, but we can also refactor and group domain objects and modularise when we have more info.
 
@@ -14,7 +15,7 @@
 
 - The assignment specifies numbers, interpreting this as integers but the code is the same for anything else, can be switched upon more context.
 
-- Used the Java logger for the small exercise, would suggest SL4J for ease of use and more complex logging.
+- Guava would have been useful for its precondition checks. Decided against it since it brings a lot of baggage into this small app.
 
 - The exercise mentioned an executable Java application, so I am assuming it being run as follows:
 

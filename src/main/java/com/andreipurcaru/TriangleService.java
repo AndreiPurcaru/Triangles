@@ -27,6 +27,7 @@ public final class TriangleService {
   private Triangle convertFromList(List<Integer> sideLengths) {
     if (sideLengths.size() != 3) {
       LOG.error("Incorrect amount of values provided: {}. Please provide exactly 3 values.", sideLengths);
+      throw new IllegalArgumentException("Incorrect amount of values provided");
     }
 
     Triangle triangle = new Triangle(sideLengths.get(0), sideLengths.get(1), sideLengths.get(2));
