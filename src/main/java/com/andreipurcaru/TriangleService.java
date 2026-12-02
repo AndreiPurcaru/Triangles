@@ -14,6 +14,11 @@ public final class TriangleService {
   private static final Logger LOG = LoggerFactory.getLogger(TriangleService.class);
 
   public Triangle parseTriangleFrom(String[] args) {
+    if (args.length != 3) {
+      LOG.error("Incorrect number of values provided: {}. Please provide exactly 3 values.", args.length);
+      throw new IllegalArgumentException("Incorrect amount of values provided");
+    }
+
     try {
       List<Integer> parsedInts = Arrays.stream(args).map(Integer::parseInt).toList();
       return convertFromList(parsedInts);
@@ -25,11 +30,6 @@ public final class TriangleService {
   }
 
   private Triangle convertFromList(List<Integer> sideLengths) {
-    if (sideLengths.size() != 3) {
-      LOG.error("Incorrect amount of values provided: {}. Please provide exactly 3 values.", sideLengths);
-      throw new IllegalArgumentException("Incorrect amount of values provided");
-    }
-
     Triangle triangle = new Triangle(sideLengths.get(0), sideLengths.get(1), sideLengths.get(2));
 
     LOG.info("Will be using {}, {} and {} as the lengths of the sides of the triangle.",
