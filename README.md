@@ -17,6 +17,8 @@
 
 - Guava would have been useful for its precondition checks. Decided against it since it brings a lot of baggage into this small app.
 
+- An LLM agent was used to generate the tests based on my provided requirements. The rest of the code was written by me. A bug on the Triangle check was caught by one of the LLM proposed tests.
+
 - The exercise mentioned an executable Java application, so I am assuming it being run as follows:
 
 ```bash

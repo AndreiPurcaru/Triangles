@@ -15,7 +15,7 @@ public final class TriangleService {
 
   public Triangle parseTriangleFrom(String[] args) {
     if (args.length != 3) {
-      LOG.error("Incorrect number of values provided: {}. Please provide exactly 3 values.", args.length);
+      LOG.error("Incorrect number of values provided: {}. Please provide exactly 3 values", args.length);
       throw new IllegalArgumentException("Incorrect amount of values provided");
     }
 
@@ -23,7 +23,7 @@ public final class TriangleService {
       List<Integer> parsedInts = Arrays.stream(args).map(Integer::parseInt).toList();
       return convertFromList(parsedInts);
     } catch (NumberFormatException e) {
-      LOG.error("Unable to parse value in {}. Please check all values provided are valid integers.",
+      LOG.error("Unable to parse value in {}. Please check all values provided are valid integers",
           Arrays.toString(args));
       throw e;
     }
@@ -32,7 +32,7 @@ public final class TriangleService {
   private Triangle convertFromList(List<Integer> sideLengths) {
     Triangle triangle = new Triangle(sideLengths.get(0), sideLengths.get(1), sideLengths.get(2));
 
-    LOG.info("Will be using {}, {} and {} as the lengths of the sides of the triangle.",
+    LOG.info("Will be using {}, {} and {} as the lengths of the sides of the triangle",
         triangle.sideA(),
         triangle.sideB(),
         triangle.sideC()
