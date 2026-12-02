@@ -28,6 +28,14 @@ class TriangleServiceTest {
   }
 
   @Test
+  void parsesThreeIntegerArguments() {
+    Triangle triangle = triangleService.parseTriangleFrom(new String[]{"3", "4", "5"});
+
+    assertThat(List.of(triangle.sideA(), triangle.sideB(), triangle.sideC()))
+        .containsExactlyInAnyOrder(3, 4, 5);
+  }
+
+  @Test
   void rejectsNonIntegerArgumentWhenCountIsCorrect() {
     assertThatThrownBy(() -> triangleService.parseTriangleFrom(new String[]{"3", "x", "5"}))
         .isInstanceOf(NumberFormatException.class);
